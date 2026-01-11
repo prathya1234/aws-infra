@@ -1,0 +1,323 @@
+{
+  "nodes": [
+    {
+      "id": "tooling-account",
+      "label": "Tooling Account",
+      "subtitle": "CI/CD Infrastructure",
+      "icon": "/icons/aws/aws.png",
+      "type": "container"
+    },
+    {
+      "id": "codecommit",
+      "label": "CodeCommit",
+      "subtitle": "Source Repository",
+      "icon": "/icons/aws/devtools/codecommit.png",
+      "parentNode": "tooling-account"
+    },
+    {
+      "id": "codepipeline",
+      "label": "CodePipeline",
+      "subtitle": "CI/CD Pipeline",
+      "icon": "/icons/aws/devtools/codepipeline.png",
+      "parentNode": "tooling-account"
+    },
+    {
+      "id": "codebuild-validate",
+      "label": "CodeBuild",
+      "subtitle": "Validation & Security",
+      "icon": "/icons/aws/devtools/codebuild.png",
+      "parentNode": "tooling-account"
+    },
+    {
+      "id": "codebuild-deploy",
+      "label": "CodeBuild",
+      "subtitle": "Terraform Deploy",
+      "icon": "/icons/aws/devtools/codebuild.png",
+      "parentNode": "tooling-account"
+    },
+    {
+      "id": "s3-artifacts",
+      "label": "S3 Bucket",
+      "subtitle": "Pipeline Artifacts",
+      "icon": "/icons/aws/storage/s3-glacier.png",
+      "parentNode": "tooling-account"
+    },
+    {
+      "id": "eventbridge",
+      "label": "EventBridge",
+      "subtitle": "Pipeline Automation",
+      "icon": "/icons/aws/integration/eventbridge.png",
+      "parentNode": "tooling-account"
+    },
+    {
+      "id": "kms-tooling",
+      "label": "KMS",
+      "subtitle": "Encryption Keys",
+      "icon": "/icons/aws/security/key-management-service.png",
+      "parentNode": "tooling-account"
+    },
+    {
+      "id": "iam-tooling",
+      "label": "IAM Roles",
+      "subtitle": "Cross-Account Access",
+      "icon": "/icons/aws/security/identity-and-access-management-iam.png",
+      "parentNode": "tooling-account"
+    },
+    {
+      "id": "dev-account",
+      "label": "Development Account",
+      "subtitle": "DEV Environment",
+      "icon": "/icons/aws/aws.png",
+      "type": "container",
+      "position": {
+        "relativeTo": "tooling-account",
+        "side": "below"
+      }
+    },
+    {
+      "id": "vpc-dev",
+      "label": "VPC",
+      "subtitle": "Development Network",
+      "icon": "/icons/aws/network/vpc.png",
+      "parentNode": "dev-account"
+    },
+    {
+      "id": "alb-dev",
+      "label": "Application Load Balancer",
+      "subtitle": "dev-alb",
+      "icon": "/icons/aws/network/elastic-load-balancing.png",
+      "parentNode": "dev-account"
+    },
+    {
+      "id": "cloudwatch-dev",
+      "label": "CloudWatch",
+      "subtitle": "Monitoring",
+      "icon": "/icons/aws/management/cloudwatch.png",
+      "parentNode": "dev-account"
+    },
+    {
+      "id": "cloudtrail-dev",
+      "label": "CloudTrail",
+      "subtitle": "Audit Logging",
+      "icon": "/icons/aws/management/cloudtrail.png",
+      "parentNode": "dev-account"
+    },
+    {
+      "id": "qa-account",
+      "label": "QA Account",
+      "subtitle": "QA Environment",
+      "icon": "/icons/aws/aws.png",
+      "type": "container",
+      "position": {
+        "relativeTo": "dev-account",
+        "side": "right"
+      }
+    },
+    {
+      "id": "vpc-qa",
+      "label": "VPC",
+      "subtitle": "QA Network",
+      "icon": "/icons/aws/network/vpc.png",
+      "parentNode": "qa-account"
+    },
+    {
+      "id": "alb-qa",
+      "label": "Application Load Balancer",
+      "subtitle": "qa-alb",
+      "icon": "/icons/aws/network/elastic-load-balancing.png",
+      "parentNode": "qa-account"
+    },
+    {
+      "id": "cloudwatch-qa",
+      "label": "CloudWatch",
+      "subtitle": "Enhanced Monitoring",
+      "icon": "/icons/aws/management/cloudwatch.png",
+      "parentNode": "qa-account"
+    },
+    {
+      "id": "staging-account",
+      "label": "Staging Account",
+      "subtitle": "STAGING Environment",
+      "icon": "/icons/aws/aws.png",
+      "type": "container",
+      "position": {
+        "relativeTo": "qa-account",
+        "side": "below"
+      }
+    },
+    {
+      "id": "vpc-staging",
+      "label": "VPC",
+      "subtitle": "Staging Network",
+      "icon": "/icons/aws/network/vpc.png",
+      "parentNode": "staging-account"
+    },
+    {
+      "id": "alb-staging",
+      "label": "Application Load Balancer",
+      "subtitle": "staging-alb",
+      "icon": "/icons/aws/network/elastic-load-balancing.png",
+      "parentNode": "staging-account"
+    },
+    {
+      "id": "prod-account",
+      "label": "Production Account",
+      "subtitle": "PROD Environment",
+      "icon": "/icons/aws/aws.png",
+      "type": "container",
+      "position": {
+        "relativeTo": "staging-account",
+        "side": "right"
+      }
+    },
+    {
+      "id": "vpc-prod-primary",
+      "label": "VPC",
+      "subtitle": "Primary Region",
+      "icon": "/icons/aws/network/vpc.png",
+      "parentNode": "prod-account"
+    },
+    {
+      "id": "vpc-prod-dr",
+      "label": "VPC",
+      "subtitle": "DR Region",
+      "icon": "/icons/aws/network/vpc.png",
+      "parentNode": "prod-account"
+    },
+    {
+      "id": "alb-prod-primary",
+      "label": "Application Load Balancer",
+      "subtitle": "prod-alb-primary",
+      "icon": "/icons/aws/network/elastic-load-balancing.png",
+      "parentNode": "prod-account"
+    },
+    {
+      "id": "alb-prod-dr",
+      "label": "Application Load Balancer",
+      "subtitle": "prod-alb-dr",
+      "icon": "/icons/aws/network/elastic-load-balancing.png",
+      "parentNode": "prod-account"
+    },
+    {
+      "id": "cloudwatch-prod",
+      "label": "CloudWatch",
+      "subtitle": "Critical Monitoring",
+      "icon": "/icons/aws/management/cloudwatch.png",
+      "parentNode": "prod-account"
+    }
+  ],
+  "edges": [
+    {
+      "id": "codecommit-to-pipeline",
+      "source": "codecommit",
+      "target": "codepipeline",
+      "label": "triggers"
+    },
+    {
+      "id": "pipeline-to-validate",
+      "source": "codepipeline",
+      "target": "codebuild-validate",
+      "label": "validation stage"
+    },
+    {
+      "id": "pipeline-to-deploy",
+      "source": "codepipeline",
+      "target": "codebuild-deploy",
+      "label": "deploy stages"
+    },
+    {
+      "id": "eventbridge-to-pipeline",
+      "source": "eventbridge",
+      "target": "codepipeline",
+      "label": "auto-trigger"
+    },
+    {
+      "id": "artifacts-to-codebuild",
+      "source": "s3-artifacts",
+      "target": "codebuild-deploy",
+      "label": "stores artifacts"
+    },
+    {
+      "id": "iam-to-accounts",
+      "source": "iam-tooling",
+      "target": "dev-account",
+      "label": "cross-account access"
+    },
+    {
+      "id": "iam-to-qa",
+      "source": "iam-tooling",
+      "target": "qa-account",
+      "label": "cross-account access"
+    },
+    {
+      "id": "iam-to-staging",
+      "source": "iam-tooling",
+      "target": "staging-account",
+      "label": "cross-account access"
+    },
+    {
+      "id": "iam-to-prod",
+      "source": "iam-tooling",
+      "target": "prod-account",
+      "label": "cross-account access"
+    },
+    {
+      "id": "kms-encryption",
+      "source": "kms-tooling",
+      "target": "s3-artifacts",
+      "label": "encrypts"
+    },
+    {
+      "id": "dev-vpc-alb",
+      "source": "vpc-dev",
+      "target": "alb-dev",
+      "label": "contains"
+    },
+    {
+      "id": "qa-vpc-alb",
+      "source": "vpc-qa",
+      "target": "alb-qa",
+      "label": "contains"
+    },
+    {
+      "id": "staging-vpc-alb",
+      "source": "vpc-staging",
+      "target": "alb-staging",
+      "label": "contains"
+    },
+    {
+      "id": "prod-primary-vpc-alb",
+      "source": "vpc-prod-primary",
+      "target": "alb-prod-primary",
+      "label": "contains"
+    },
+    {
+      "id": "prod-dr-vpc-alb",
+      "source": "vpc-prod-dr",
+      "target": "alb-prod-dr",
+      "label": "contains"
+    },
+    {
+      "id": "prod-replication",
+      "source": "vpc-prod-primary",
+      "target": "vpc-prod-dr",
+      "label": "replicates to DR",
+      "color": "blue",
+      "style": "dashed"
+    }
+  ],
+  "name": "Terraform Multi-Account Infrastructure Architecture",
+  "legend": {
+    "edges": [
+      {
+        "label": "Standard connections",
+        "style": "solid"
+      },
+      {
+        "label": "Multi-region replication",
+        "color": "blue",
+        "style": "dashed"
+      }
+    ]
+  }
+}

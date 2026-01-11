@@ -1,0 +1,41 @@
+# Development Environment Variables
+# Copy this file to terraform.tfvars and customize values
+
+# Project Configuration
+project_name = "terraform-multiaccount-infra"
+organization = "your-org"
+
+# AWS Configuration
+region           = "us-east-1"
+secondary_region = "us-west-2"
+
+# Account IDs - Update these with your actual account IDs
+account_ids = {
+  tooling = "111111111111"
+  dev     = "222222222222"
+  qa      = "333333333333"
+  staging = "444444444444"
+  prod    = "555555555555"
+}
+
+# Security - Generate a unique external ID for your organization
+external_id = "your-unique-external-id-change-this-for-security"
+
+# Environment-specific overrides (optional)
+# Uncomment and modify if you need to override default values
+# vpc_cidrs = {
+#   dev = "10.1.0.0/16"
+# }
+
+# environment_configs = {
+#   dev = {
+#     instance_types        = ["t3.micro"]
+#     min_capacity         = 1
+#     max_capacity         = 2
+#     desired_capacity     = 1
+#     enable_nat_gateway   = false
+#     enable_vpc_endpoints = false
+#     az_count            = 2
+#     log_retention_days  = 7
+#   }
+# }
